@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{baseUrl}}/submissions"
+method: POST
+body:
+  type: formdata
+  content:
+    - type: text
+      key: student
+      value: Вася Вписка
+    - type: text
+      key: assignment
+      value: "{{assignment}}"
+    - type: file
+      key: file
+      src: ""
+      description: Выберите локальный файл перед отправкой
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 201", () => pm.response.to.have.status(201));
+      if (pm.response.code === 201) pm.collectionVariables.set("id", pm.response.json().id);
+    language: text/javascript
+order: 1000

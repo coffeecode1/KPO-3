@@ -1,0 +1,6 @@
+$kind: collection
+description: ""
+variables:
+  baseUrl: http://localhost:8080
+  assignment: ДЗ-3
+  id: ""
