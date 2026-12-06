@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Отчёт по {{.Assignment}} · ВышBuild</title>
+<style>
+ body { font: 1.1rem/1.5 system-ui, sans-serif; background: #f3f5f8; color: #172534; margin: 0; }
+ main { max-width: 32rem; margin: 8vh auto; padding: 2rem; background: white; border-radius: 12px; overflow-wrap: anywhere; }
+ h1 { margin: 0; font-size: 1.6rem; } .passed { color: #186038; } .failed { color: #a32830; }
+ dt { color: #526170; margin-top: .8rem; } dd { margin: 0; }
+</style>
+<main>
+<h1>Проверка задания {{.Assignment}}</h1>
+<p class="{{.Status}}"><strong>{{if .Success}}Проверка пройдена{{else}}Проверка не пройдена{{end}}</strong> · {{.Details}}</p>
+<dl><dt>Студент</dt><dd>{{.Student}}</dd><dt>Файл</dt><dd>{{.Filename}}</dd>
+<dt>Время сдачи (UTC)</dt><dd>{{.SubmittedAt.Format "02.01.2006 15:04:05"}}</dd>
+<dt>Номер сдачи</dt><dd>{{.ID}}</dd></dl>
+</main>
+</html>

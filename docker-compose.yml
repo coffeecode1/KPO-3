@@ -1,0 +1,34 @@
+services:
+  gateway:
+    build:
+      context: .
+      dockerfile: cmd/gateway/Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      STORE_URL: http://store:8081
+      ANALYZE_URL: http://analyze:8082
+    depends_on:
+      - store
+      - analyze
+  store:
+    build:
+      context: .
+      dockerfile: cmd/store/Dockerfile
+    environment:
+      DATA_DIR: /data
+    volumes:
+      - artifacts:/data
+  analyze:
+    build:
+      context: .
+      dockerfile: cmd/analyze/Dockerfile
+    environment:
+      STORE_URL: http://store:8081
+      DATA_DIR: /data
+    volumes:
+      - reports:/data
+
+volumes:
+  artifacts:
+  reports:
